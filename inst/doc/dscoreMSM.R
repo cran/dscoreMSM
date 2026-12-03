@@ -91,26 +91,26 @@ table(example_data1$status)
 table(example_data1_updated$status)
 
 ## ----eval=FALSE---------------------------------------------------------------
-# data("EBMTdata")
-# data("EBMTupdate")
-# table(EBMTdata$status)
-# table(EBMTupdate$status)
-# tmat<-transMat(x = list(c(2, 3), c(3), c()), names = c("Tx", "Rec", "Death"))
-# covs<-c("dissub", "age", "drmatch", "tcd", "prtime","x1","x2","x3","x4")
-# msbmt<-msprep(time = c(NA, "prtime", "rfstime"), status = c(NA,"prstat", "rfsstat"),
-#               data = EBMTdata, trans = tmat, keep = covs)
-# msbmt1<-msprep(time = c(NA, "prtime", "rfstime"), status = c(NA,"prstat", "rfsstat"),
-#                data = EBMTupdate, trans = tmat, keep = covs)
-# 
-# msph3<-coxph(Surv(time,status)~dissub+age +drmatch+ tcd+
-#                frailty(id,distribution = 'gamma'),data=msbmt[msbmt$trans==3,])
-# msph33<-coxph(Surv(Tstart,Tstop,status)~dissub+age +drmatch+ tcd+
-#                 frailty(id,distribution = 'gamma'),data=msbmt1[msbmt1$trans==3,])
-# 
-# ggplot_roc(trns=3,model1=msph3,model2=msph33,
-#            folder_path=NULL,
-#            data1=msbmt,data2=msbmt1,times=NULL)
+#  data("EBMTdata")
+#  data("EBMTupdate")
+#  table(EBMTdata$status)
+#  table(EBMTupdate$status)
+#  tmat<-transMat(x = list(c(2, 3), c(3), c()), names = c("Tx", "Rec", "Death"))
+#  covs<-c("dissub", "age", "drmatch", "tcd", "prtime","x1","x2","x3","x4")
+#  msbmt<-msprep(time = c(NA, "prtime", "rfstime"), status = c(NA,"prstat", "rfsstat"),
+#                data = EBMTdata, trans = tmat, keep = covs)
+#  msbmt1<-msprep(time = c(NA, "prtime", "rfstime"), status = c(NA,"prstat", "rfsstat"),
+#                 data = EBMTupdate, trans = tmat, keep = covs)
+#  
+#  msph3<-coxph(Surv(time,status)~dissub+age +drmatch+ tcd+
+#                 frailty(id,distribution = 'gamma'),data=msbmt[msbmt$trans==3,])
+#  msph33<-coxph(Surv(Tstart,Tstop,status)~dissub+age +drmatch+ tcd+
+#                  frailty(id,distribution = 'gamma'),data=msbmt1[msbmt1$trans==3,])
+#  
+#  ggplot_roc(trns=3,model1=msph3,model2=msph33,
+#             folder_path=NULL,
+#             data1=msbmt,data2=msbmt1,times=NULL)
 
 ## ----eval=FALSE---------------------------------------------------------------
-# ggplot_surv(model1=msph3,model2=msph33,data1=msbmt,data2=msbmt1,n_trans=3,id=1)
+#  ggplot_surv(model1=msph3,model2=msph33,data1=msbmt,data2=msbmt1,n_trans=3,id=1)
 
